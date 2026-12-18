@@ -1,4 +1,5 @@
 import settings
+import voice
 import base64
 import hmac
 import json
@@ -186,6 +187,32 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def audio_request(self):
+        if (self.headers.get("X-Alex") != "audio" or
+                self.headers.get("Sec-Fetch-Site", "same-origin") != "same-origin"):
+            self.send_error(403)
+            return
+        if not voice.gate.acquire(blocking=False):
+            self.send_error(429)
+            return
+        try:
+            size = int(self.headers["Content-Length"])
+            if not 0 < size <= (512000 if self.path == "/listen" else 4096):
+                raise ValueError()
+            self.connection.settimeout(10)
+            result, mime = voice.process(self.path, self.rfile.read(size))
+        except Exception:
+            self.send_error(400)
+            return
+        finally:
+            voice.gate.release()
+        self.send_response(200)
+        self.send_header("Content-Type", mime)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(result)))
+        self.end_headers()
+        self.wfile.write(result)
+
     def do_POST(self):
         self.do_GET()
 
@@ -203,6 +230,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("WWW-Authenticate", 'Basic realm="Trusted Solutions"')
             self.end_headers()
             return
+        if self.command == "POST" and self.path in ("/speak","/listen"):
+            return self.audio_request()
         if self.command == "POST":
             if (self.path != "/admin" or self.headers.get("X-Admin") != "save"
                     or self.headers.get("Sec-Fetch-Site","same-origin") != "same-origin"):
@@ -224,6 +253,8 @@ class Handler(BaseHTTPRequestHandler):
             data, mime = json.dumps(settings.public()).encode(), "application/json"
         elif self.path == "/":
             data, mime = Path("index.html").read_bytes(), "text/html"
+        elif self.path == "/call.js":
+            data, mime = Path("call.js").read_bytes(), "text/javascript"
         elif self.path == "/alex.png":
             data, mime = Path("alex.png").read_bytes(), "image/png"
         elif self.path == "/status":
@@ -237,7 +268,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Type", mime + "; charset=utf-8")
-        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(data)
 

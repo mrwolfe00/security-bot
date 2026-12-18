@@ -4,6 +4,7 @@ services:
     restart: unless-stopped
     ports: ["127.0.0.1:8787:8080"]
     read_only: true
+    tmpfs: ["/tmp:exec,nosuid,nodev,size=32m"]
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     volumes:

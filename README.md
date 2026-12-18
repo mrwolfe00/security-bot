@@ -1,10 +1,12 @@
 # Alex | Trusted Solutions security bot
 
-Alex is a single-admin, local Docker app. She summarizes configured telemetry using deterministic rules. Her portrait is synthetic. Spoken replies use local English voices available through the browser. She cannot run commands from chat, change firewall rules or replace incident response.
+Alex is a single-admin, local Docker app. She summarizes configured telemetry using deterministic rules. Her portrait is synthetic. The container runs [Kokoro](https://github.com/thewh1teagle/kokoro-onnx) speech synthesis and [Vosk](https://alphacephei.com/vosk/models) English recognition locally. Building the image downloads the models. No cloud speech account is required. She cannot run commands from chat, change firewall rules or replace incident response.
 
 ## Run
 
 From PowerShell with Docker Desktop running, use `.\start.ps1`. Open http://127.0.0.1:8787 and sign in as **admin** with the generated password in `private/password`. Keep this file private. To rotate, replace the file with a long random ASCII value (minimum 20 characters). Keep the binding on loopback. The dashboard uses Basic authentication over local HTTP. Do not publish it through a proxy or shared network. Anyone with access to this login can change all settings and see the inventory. Protect the project folder, Docker daemon, volume and backups accordingly.
+
+Choose **Call view** for a larger portrait. Click **Talk**, grant microphone access in the browser, then click **Finish** after your question. Listening stops after 15 seconds. Audio goes to the local container for transcription. The app does not store microphone recordings. It keeps up to 12 synthesized replies in memory. Mouth motion follows the audio envelope and frequency content, without exact phoneme alignment. Typed questions and quick prompts also work without microphone access.
 
 Use **Admin** to select and preview a voice, set the recipient and SMTP relay, edit sources and update rules. The sound switch and voice selection apply to this browser. Ask “How is it going today?”, “How are the firewalls?”, “What about backups?” or include an asset ID. A status describes the latest evaluation. Ask for the checklist to see every configured skill.
 

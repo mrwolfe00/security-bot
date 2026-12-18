@@ -4,24 +4,25 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#172c3b;font:15px/1.5 'Segoe UI',sans-serif}main,header{max-width:1190px;margin:auto;padding:0 24px}header,nav,.line,form,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.line{justify-content:space-between}header{height:76px}strong{font-size:18px;letter-spacing:-.6px}strong b{color:#07776c}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ccd8df;border-radius:9px;background:white;padding:9px 13px;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:#109988}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #29bba5}button.on,.primary{background:#08695f;color:white;border-color:transparent}nav button{border:0;background:none}section,article,details{background:white;border:1px solid #dae3e8;border-radius:17px;padding:22px;margin-bottom:16px}section{background:#102e41;color:white;display:grid;grid-template-columns:215px 1fr;align-items:center;gap:26px;border:none;padding:24px 32px}img{width:100%;border-radius:50%;border:3px solid #559d9e}small,.label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:#537080}section small{color:#79e1c9}h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:-1px;margin:4px 0}h2{font-size:20px;letter-spacing:-.5px}#answer{white-space:pre-line;max-height:135px;overflow:auto;color:#e0ecf3;margin:6px 0 16px;overflow-wrap:anywhere}form input{flex:1;color:#102e41}form button{background:#80e8cd;color:#103b3b;border:0}section .tabs button{border:0;background:none;color:#b8dcdf;padding:7px 0 0;margin-right:12px;font-size:13px}aside{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}aside article{padding:14px 20px}aside b{display:block;font-size:26px}#delivery{font-size:15px;padding-top:7px}.Unknown,#unknown{color:#905700}.Issue,#issues{color:#b53327}.Pass,#passed{color:#047565}.muted{color:#536779;font-size:14px}.row{display:grid;grid-template-columns:1fr 2fr 1fr 1.4fr;gap:14px;padding:12px 0;border-top:1px solid #e4ebef;overflow-wrap:anywhere}.row span{display:block;font-size:13px;color:#506576}.row b{font-weight:600}.table{margin-top:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}label{font-weight:600;font-size:14px}label input,label select,textarea{display:block;width:100%;margin:4px 0;font-weight:400}textarea{font:14px/1.5 Consolas,monospace}summary{cursor:pointer;font-weight:600;font-size:17px}#assets>div{display:flex;gap:10px;margin:10px 0}#assets input{width:28%}#message{font-weight:600}#error{background:#ffe8bf;padding:10px;margin-bottom:10px} [hidden]{display:none!important}
 @media(max-width:760px){header{height:auto;padding:14px}main{padding:0 12px}section{display:block;padding:18px}img{width:110px}aside,.row{grid-template-columns:1fr 1fr;gap:6px}aside article{padding:10px}.grid{grid-template-columns:1fr}#assets>div{flex-wrap:wrap}#assets input{width:45%}.row{font-size:14px}article{padding:14px}h1{font-size:24px}}
+.face{position:relative;margin:auto;width:100%;max-width:215px;overflow:hidden;border:3px solid #559d9e;border-radius:50%}.face img{display:block;width:100%;border:none;border-radius:0}.face canvas{position:absolute;left:38.27751%;top:46.25199%;width:25.51834%;height:23.92344%;pointer-events:none}#hero.expanded{grid-template-columns:45% 1fr;min-height:calc(100vh - 105px)}.expanded .face{max-width:490px;border-radius:20px;border:0}#callStatus{display:block;font-size:14px;color:#94e7ce;margin:5px 0}#expand,#mic{background:#214456;color:white;border:1px solid #567789}#expand{font-size:13px;padding:5px 10px}#voiceStatus{margin-left:12px}#mic:disabled{opacity:.65}@media(max-width:760px){.face{width:130px}.expanded .face{width:90%;max-width:350px}#hero.expanded{display:block}#ask input{flex-basis:100%}}
 </style>
 <header><strong>◈ &nbsp;Trusted <b>Solutions</b></strong><nav><button id="sound" aria-pressed="true">Voice on</button><button id="home" class="on">Overview</button><button id="admin">Admin</button></nav></header>
 <main>
 <div id="error" hidden role="alert"></div>
 <div id="overview">
-<section>
-<img src=/alex.png alt=Alex>
-<div><small>Alex &nbsp; / &nbsp; Virtual security analyst</small>
+<section id="hero">
+<div class="face"><img id="portrait" src="/alex.png" alt="Alex"><canvas aria-hidden="true" id="mouth" width="320" height="300"></canvas></div>
+<div><div class="line"><small>Alex &nbsp; / &nbsp; Virtual security analyst</small><button id="expand">Call view</button></div>
 <h1 id="headline">Checking coverage…</h1><div id="answer" aria-live="polite"></div>
-<form id="ask"><input id="question" aria-label="Ask Alex" placeholder="Ask Alex how things are going today…" required maxlength="250"><button>Ask Alex ↗</button></form>
+<form id="ask"><input id="question" aria-label="Ask Alex" placeholder="Ask Alex how things are going today…" required maxlength="250"><button type="button" id="mic" title="Start a local voice question">Talk</button><button>Ask Alex ↗</button></form><span id="callStatus" role="status"></span>
 <div class="tabs"><button>Today's briefing</button><button>What needs attention?</button><button>What do you check?</button><button>Network</button><button>Firewalls</button><button>Report schedule</button></div></div>
 </section>
-<aside><article><small>Passing checks</small><b id="passed">—</b></article><article><small>Issues</small><b id="issues">—</b></article><article><small>Unverified</small><b id="unknown">—</b></article><article><small>Reports</small><b id="delivery">—</b></article></aside>
+<div id="checks"><aside><article><small>Passing checks</small><b id="passed">—</b></article><article><small>Issues</small><b id="issues">—</b></article><article><small>Unverified</small><b id="unknown">—</b></article><article><small>Reports</small><b id="delivery">—</b></article></aside>
 <article><div class="line"><div><h2>Security checks</h2><p class="muted" id="updated"></p></div><div class="tabs"><select id="asset" aria-label="Asset"><option value="">All assets</option></select><select id="filter" aria-label="Check status"><option value="">All statuses</option><option>Issue</option><option>Unknown</option><option>Pass</option></select></div></div><div class="table" id="rows"></div></article>
 </div>
-<div hidden id="settings">
+</div><div hidden id="settings">
 <div class="line"><h1>Administration</h1><button id="save" class="primary">Save settings</button></div><p id="message" role="status"></p>
-<article><h2>Alex’s voice</h2><label>Local voice on this device<select id="voices"></select></label><p class="muted">Choose an installed voice. Spoken replies play after you ask a question. Use headphones for sensitive briefings.</p><button id="preview">Preview voice</button></article>
+<article><h2>Alex’s voice</h2><label>Alex’s speaking voice<select id="voices"></select></label><p class="muted">These voices run locally in Docker. Spoken replies play after you ask a question. Use headphones for sensitive briefings.</p><button id="preview">Preview voice</button><span id="voiceStatus" role="status"></span></article>
 <article><h2>Report delivery</h2><p class="muted">Daily when issues arise. Weekly when quiet. Use a STARTTLS relay. Leave the host empty to disable email.</p>
 <div class="grid">
 <label>Recipient<input id="to" type="email"></label><label>Sender<input id="from" type="email"></label>
@@ -51,38 +52,8 @@ function table(){
  }
  if(!rows.length)root.append(el('p',state.warning||'No matching checks.'))
 }
-const speech=window.speechSynthesis
-const profile='alex'
-let enabled=localStorage.getItem(profile+'.sound')!=='off'
-let voices=[]
-function soundLabel(){
- put('sound',speech?(enabled?'Voice on':'Voice off'):'Voice unavailable')
- $('sound').setAttribute('aria-pressed',String(enabled))
-}
-function loadVoices(){
- voices=speech.getVoices().filter(v=>v.localService&&v.lang.startsWith('en'))
- const select=$('voices')
- select.replaceChildren(...voices.map(v=>new Option(v.name,v.voiceURI)))
- if(!voices.length)select.add(new Option('Install a local English voice to enable audio',''))
- const voice=voices.find(v=>v.voiceURI===localStorage.getItem(profile+'.voice'))||voices.find(v=>/zira|samantha|hazel|aria|susan|jenny|female/i.test(v.name))||voices[0]
- if(voice)select.value=voice.voiceURI
-}
-function speak(text,preview=false){
- if(!enabled&&!preview)return
- const voice=voices.find(v=>v.voiceURI===$('voices').value)
- if(!speech||!voice){$('error').hidden=false;put('error','No local English voice available. Check browser and system speech settings.');return}
- speech.cancel()
- const utterance=new SpeechSynthesisUtterance(text)
- utterance.voice=voice;utterance.lang=voice.lang
- utterance.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)){$('error').hidden=false;put('error','Playback failed. Select another local voice in Admin.')}}
- speech.speak(utterance)
-}
-if(speech){loadVoices();speech.onvoiceschanged=loadVoices}
-soundLabel()
-$('sound').onclick=()=>{enabled=!enabled;localStorage.setItem(profile+'.sound',enabled?'on':'off');speech?.cancel();soundLabel()}
-$('voices').onchange=()=>localStorage.setItem(profile+'.voice',$('voices').value)
-$('preview').onclick=()=>speak('Hi, I’m Alex, your virtual security analyst. I’m ready for your questions.',true)
 function reply(q,readAloud=false){
+ if(readAloud)cancelRecording()
  lastQuestion=q
  if(!state)return
  const s=state,match=config.inventory.find(a=>q.toLowerCase().includes(a.id.toLowerCase()))
@@ -97,7 +68,7 @@ function reply(q,readAloud=false){
  else if(/what do you check|skills|checklist/i.test(q))answer=[...new Set(s.rules.map(r=>r.role))].map(role=>role+' — '+s.rules.filter(r=>r.role===role).map(r=>r.title).join(', ')).join('\n')
  else if(q&&!area&&!match&&!/today|going|status|attention|issue|risk|brief|how|hello|hi\b|threat|problem|safe/i.test(q))answer='I can summarize current checks, a named asset, my checklist or the report schedule.\n'+answer
  put('answer',answer)
- if(readAloud)speak(answer)
+ if(readAloud)speak(briefing(q,s,rows,issues,unknown,answer))
 }
 async function get(path){const r=await fetch(path);if(!r.ok)throw Error();return r.json()}
 async function refresh(){
@@ -115,7 +86,7 @@ async function refresh(){
 }
 $('asset').onchange=$('filter').onchange=table
 $('ask').onsubmit=e=>{e.preventDefault();reply($('question').value,true);$('question').value=''}
-document.querySelectorAll('section button[type],section .tabs button').forEach(b=>b.onclick=()=>reply(b.textContent,true))
+document.querySelectorAll('section .tabs button').forEach(b=>b.onclick=()=>reply(b.textContent,true))
 function asset(a={}){
  const row=el('div','')
  for(const key of ['id','kind','ip']){
@@ -147,4 +118,4 @@ $('save').onclick=async()=>{
  }catch{put('message','Could not save. Check mail fields, time zone, unique asset IDs, types and skill definitions. Enter a password for a new SMTP login.')}
 }
 refresh();setInterval(refresh,60000)
-</script></html>
+</script><script src="/call.js"></script></html>
