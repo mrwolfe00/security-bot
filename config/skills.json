@@ -1,0 +1,317 @@
+[
+  {
+    "role": "Network admin",
+    "kind": "network",
+    "key": "gateway_up",
+    "title": "Gateway availability",
+    "op": "eq",
+    "limit": 1,
+    "action": "Check the WAN link and failover status."
+  },
+  {
+    "role": "Network admin",
+    "kind": "network",
+    "key": "unapproved_changes",
+    "title": "Unapproved firewall changes",
+    "op": "eq",
+    "limit": 0,
+    "action": "Reconcile changes against approved tickets."
+  },
+  {
+    "role": "Network admin",
+    "kind": "network",
+    "key": "unknown_devices",
+    "title": "Unrecognized devices",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review NAC inventory with the site owner."
+  },
+  {
+    "role": "Network admin",
+    "kind": "network",
+    "key": "traffic_anomalies",
+    "title": "Unusual traffic",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review affected flows in your network console."
+  },
+  {
+    "role": "Security admin",
+    "kind": "server",
+    "key": "failed_logons",
+    "title": "Failed logons in 60 minutes",
+    "op": "lt",
+    "limit": 20,
+    "action": "Review failed accounts and source patterns."
+  },
+  {
+    "role": "Security admin",
+    "kind": "server",
+    "key": "admin_changes",
+    "title": "Security group additions in 60 minutes",
+    "op": "eq",
+    "limit": 0,
+    "action": "Confirm approvals with identity management."
+  },
+  {
+    "role": "Security admin",
+    "kind": "server",
+    "key": "firewall",
+    "title": "Host firewall enabled",
+    "op": "eq",
+    "limit": 1,
+    "action": "Review disabled profiles and policy exceptions."
+  },
+  {
+    "role": "Security admin",
+    "kind": "identity",
+    "key": "mfa_gaps",
+    "title": "Privileged accounts missing MFA",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review account exemptions and enforce MFA."
+  },
+  {
+    "role": "Cybersecurity",
+    "kind": "server",
+    "key": "protection",
+    "title": "Real-time protection",
+    "op": "eq",
+    "limit": 1,
+    "action": "Verify endpoint protection is running."
+  },
+  {
+    "role": "Cybersecurity",
+    "kind": "server",
+    "key": "signature_age_hours",
+    "title": "Signature age in hours",
+    "op": "lt",
+    "limit": 48,
+    "action": "Check endpoint update jobs."
+  },
+  {
+    "role": "Cybersecurity",
+    "kind": "server",
+    "key": "active_threats",
+    "title": "Active threats",
+    "op": "eq",
+    "limit": 0,
+    "action": "Triage alerts in the endpoint console."
+  },
+  {
+    "role": "Cybersecurity",
+    "kind": "network",
+    "key": "ids_alerts",
+    "title": "High severity IDS alerts",
+    "op": "eq",
+    "limit": 0,
+    "action": "Investigate high severity events in the SIEM."
+  },
+  {
+    "role": "CTO / CIO",
+    "kind": "server",
+    "key": "free_percent",
+    "title": "Lowest fixed drive free space (%)",
+    "op": "gte",
+    "limit": 10,
+    "action": "Review capacity and growth."
+  },
+  {
+    "role": "CTO / CIO",
+    "kind": "operations",
+    "key": "backup_age_hours",
+    "title": "Backup age in hours",
+    "op": "lt",
+    "limit": 36,
+    "action": "Confirm the last successful recovery point."
+  },
+  {
+    "role": "CTO / CIO",
+    "kind": "operations",
+    "key": "restore_age_days",
+    "title": "Days since restore test",
+    "op": "lt",
+    "limit": 91,
+    "action": "Schedule a documented restore exercise."
+  },
+  {
+    "role": "CTO / CIO",
+    "kind": "operations",
+    "key": "overdue_patches",
+    "title": "Overdue critical patches",
+    "op": "eq",
+    "limit": 0,
+    "action": "Assign remediation owners and deadlines."
+  },
+  {
+    "kind": "linux",
+    "role": "Security admin",
+    "key": "failed_logons",
+    "title": "Failed SSH logons in 60 minutes",
+    "op": "lt",
+    "limit": 20,
+    "action": "Review authentication logs and account activity."
+  },
+  {
+    "kind": "linux",
+    "role": "Cybersecurity",
+    "key": "sudo_failures",
+    "title": "Rejected sudo activity in 60 minutes",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review privilege requests against approved work."
+  },
+  {
+    "kind": "linux",
+    "role": "Security admin",
+    "key": "uid_zero",
+    "title": "Local UID 0 accounts",
+    "op": "eq",
+    "limit": 1,
+    "action": "Verify all privileged identities."
+  },
+  {
+    "kind": "linux",
+    "role": "Network admin",
+    "key": "tailscale_running",
+    "title": "Tailscale running",
+    "op": "eq",
+    "limit": 1,
+    "action": "Check the local Tailscale service."
+  },
+  {
+    "kind": "linux",
+    "role": "CTO / CIO",
+    "key": "failed_services",
+    "title": "Failed systemd units",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review unit failures and service impact."
+  },
+  {
+    "kind": "linux",
+    "role": "CTO / CIO",
+    "key": "free_percent",
+    "title": "Root drive free space (%)",
+    "op": "gte",
+    "limit": 10,
+    "action": "Review capacity and growth."
+  },
+  {
+    "kind": "linux",
+    "role": "Security admin",
+    "key": "reboot",
+    "title": "Reboot required flag",
+    "op": "eq",
+    "limit": 0,
+    "action": "Plan a maintenance window."
+  },
+  {
+    "kind": "tailnet",
+    "role": "Network admin",
+    "key": "missing",
+    "title": "Missing approved peers",
+    "op": "eq",
+    "limit": 0,
+    "action": "Compare Tailscale peer status and visibility policy against inventory."
+  },
+  {
+    "kind": "tailnet",
+    "role": "Network admin",
+    "key": "unexpected",
+    "title": "Unexpected visible peers",
+    "op": "eq",
+    "limit": 0,
+    "action": "Compare Tailscale peer status and visibility policy against inventory."
+  },
+  {
+    "kind": "tailnet",
+    "role": "Network admin",
+    "key": "offline",
+    "title": "Offline approved peers",
+    "op": "eq",
+    "limit": 0,
+    "action": "Compare Tailscale peer status and visibility policy against inventory."
+  },
+  {
+    "kind": "tailnet",
+    "role": "Network admin",
+    "key": "renamed",
+    "title": "Peer hostname mismatches",
+    "op": "eq",
+    "limit": 0,
+    "action": "Compare Tailscale peer status and visibility policy against inventory."
+  },
+  {
+    "kind": "linux",
+    "role": "Network admin",
+    "key": "default_route",
+    "title": "IPv4 default route present",
+    "op": "eq",
+    "limit": 1,
+    "action": "Review gateway and routing configuration."
+  },
+  {
+    "kind": "linux",
+    "role": "Security admin",
+    "key": "host_firewall",
+    "title": "UFW or firewalld active",
+    "op": "eq",
+    "limit": 1,
+    "action": "Verify host firewall policy and exceptions."
+  },
+  {
+    "kind": "network",
+    "role": "Security admin",
+    "key": "firewall_up",
+    "title": "Perimeter firewall healthy",
+    "op": "eq",
+    "limit": 1,
+    "action": "Review firewall health and HA state."
+  },
+  {
+    "kind": "network",
+    "role": "Network admin",
+    "key": "vpn_anomalies",
+    "title": "Anomalous VPN logins",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review VPN access alerts."
+  },
+  {
+    "kind": "network",
+    "role": "Network admin",
+    "key": "dns_alerts",
+    "title": "Suspicious DNS events",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review resolver alerts."
+  },
+  {
+    "kind": "network",
+    "role": "Security admin",
+    "key": "policy_gaps",
+    "title": "Firewall policy exceptions overdue",
+    "op": "eq",
+    "limit": 0,
+    "action": "Review expired rules with owners."
+  },
+  {
+    "kind": "operations",
+    "role": "CTO / CIO",
+    "key": "expiring_certs",
+    "title": "Certificates expiring within 21 days",
+    "op": "eq",
+    "limit": 0,
+    "action": "Verify certificate renewals."
+  },
+  {
+    "kind": "identity",
+    "role": "Security admin",
+    "key": "risky_signins",
+    "title": "Risky sign-ins",
+    "op": "eq",
+    "limit": 0,
+    "action": "Investigate identity provider alerts."
+  }
+]

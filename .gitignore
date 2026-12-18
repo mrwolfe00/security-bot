@@ -1,0 +1,6 @@
+private/
+inbox/
+config/inventory.json
+__pycache__/
+.env*
+*.db*

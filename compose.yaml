@@ -1,0 +1,26 @@
+services:
+  sentinel:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:8787:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./config:/config:ro
+      - ./inbox:/inbox:ro
+      - ./private:/private:ro
+      - history:/data
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8080/health',timeout=4)"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 12s
+      timeout: 6s
+volumes:
+  history:
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${BOT_SUBNET:-10.253.87.0/28}
