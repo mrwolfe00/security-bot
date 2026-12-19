@@ -253,8 +253,10 @@ class Handler(BaseHTTPRequestHandler):
             data, mime = json.dumps(settings.public()).encode(), "application/json"
         elif self.path == "/":
             data, mime = Path("index.html").read_bytes(), "text/html"
-        elif self.path == "/call.js":
-            data, mime = Path("call.js").read_bytes(), "text/javascript"
+        elif self.path in ("/call.js", "/avatar.js", "/meeting.js"):
+            data, mime = Path(self.path[1:]).read_bytes(), "text/javascript"
+        elif self.path == "/meeting.css":
+            data, mime = Path("meeting.css").read_bytes(), "text/css"
         elif self.path == "/alex.png":
             data, mime = Path("alex.png").read_bytes(), "image/png"
         elif self.path == "/status":
@@ -268,7 +270,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Cache-Control", "no-store")
         self.send_header("Content-Type", mime + "; charset=utf-8")
-        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; form-action 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'none'; img-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'")
         self.end_headers()
         self.wfile.write(data)
 

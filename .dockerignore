@@ -3,4 +3,7 @@
 !*.html
 !alex.png
 !call.js
+!meeting.js
+!meeting.css
+!avatar.js
 !Dockerfile

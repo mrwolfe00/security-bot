@@ -1,47 +1,3 @@
-// Project the two lip surfaces separately around a hinged lower jaw.
-// Coordinates refer to landmarks in the 1254px Alex portrait.
-const face=$('portrait'), canvas=$('mouth'), ctx=canvas.getContext('2d')
-const seam=[675,676,678,679,678,677,677,678,677,675,673,670,669,667,661]
-const clamp=n=>Math.max(0,Math.min(1,n))
-const mesh=document.createElement('canvas')
-mesh.width=canvas.width;mesh.height=canvas.height
-const skin=mesh.getContext('2d')
-function drawFace(open,round){
- ctx.clearRect(0,0,canvas.width,canvas.height)
- if(!face.naturalWidth||open<.018)return
- // Project a curved strip at each column. Depth decreases towards the cheeks.
- const angle=.105*open, focal=1900
- const hingeY=553, hingeZ=-272
- skin.clearRect(0,0,mesh.width,mesh.height)
- skin.drawImage(face,480,580,320,300,0,0,320,300)
- for(let i=0;i<320;i++){
-  const x=480+i, u=(x-640)/70, t=clamp(1-u*u), v=clamp((x-570)/140)*13.999
-  const y=seam[Math.floor(v)]*(1-v%1)+seam[Math.ceil(v)]*(v%1)
-  const z=32*Math.sqrt(t)-.001*(x-640)**2
-  const jawY=hingeY+(y-hingeY)*Math.cos(angle)+(z-hingeZ)*Math.sin(angle)
-  const jawZ=hingeZ+(z-hingeZ)*Math.cos(angle)-(y-hingeY)*Math.sin(angle)
-  const projection=focal/(focal+jawZ-z)
-  const falloff=clamp(1-((x-640)/155)**2)
-  const shift=(jawY-y)*projection*falloff**2
-  const gap=(shift+5*open)*t**(.65+round)
-  const upper=y-580-5*open*t+shift*.28*(1-t), lower=upper+gap
-  const chin=790-580+shift*.65
-  const edge=y-580
-  skin.drawImage(face,x,580,1,edge, i,0,1,upper)
-  skin.drawImage(face,x,y,1,790-y,i,lower,1,chin-lower)
-  skin.drawImage(face,x,790,1,90,i,chin,1,300-chin)
-  if(gap<.6)continue
-  skin.fillStyle='#371a20'
-  skin.fillRect(i,upper,1,gap)
-  const teeth=Math.min(gap*.53,10*t)*(1-round*.65)
-  const light=Math.floor(116+86*t-16*(Math.cos((x-640)*.31)**12))
-  skin.fillStyle='rgb('+light+','+(light-13)+','+(light-22)+')'
-  skin.fillRect(i,upper+1,1,Math.max(0,teeth-1))
-  skin.fillStyle='#823e46'
-  skin.fillRect(i,lower-gap*.19,1,gap*.19)
- }
- ctx.drawImage(mesh,0,0)
-}
 const profile='alex', voiceKey=profile+'.neural'
 let enabled=localStorage.getItem(profile+'.sound')!=='off'
 let audioContext, source, frame, generation=0, recorder, recordingTimer, stream
@@ -128,7 +84,9 @@ $('expand').onclick=()=>{
  put('expand',big?'Exit call view':'Call view')
  $('checks').hidden=big
 }
+let captureId=0
 function cancelRecording(){
+ captureId++
  if(recorder?.state==='recording'){
   recorder.onstop=null
   endRecording()
@@ -146,13 +104,14 @@ $('admin').addEventListener('click',()=>{cancelRecording();stopReply()})
 $('mic').onclick=async()=>{
  if(recorder?.state==='recording'){endRecording();return}
  stopReply()
+ const id=++captureId
  const button=$('mic')
  button.disabled=true
  try{
   audioContext??=new AudioContext()
   await audioContext.resume()
   stream=await navigator.mediaDevices.getUserMedia({audio:true})
-  if(document.hidden||$('overview').hidden){endRecording();button.disabled=false;return}
+  if(id!==captureId||document.hidden||$('overview').hidden){endRecording();button.disabled=false;return}
   const chunks=[]
   recorder=new MediaRecorder(stream)
   recorder.ondataavailable=e=>chunks.push(e.data)
@@ -167,9 +126,11 @@ $('mic').onclick=async()=>{
     const result=await context.startRendering()
     const pcm=Int16Array.from(result.getChannelData(0),n=>Math.max(-32767,Math.min(32767,n*32767)))
     const {text}=await (await audioAPI('/listen',pcm.buffer)).json()
+    if(id!==captureId)return
     if(!text)throw Error()
-    $('question').value=text;statusLabel('');reply(text,true)
-   }catch{statusLabel('I couldn’t hear that clearly. Please try again or type your question.')}
+    if(!inRoom())$('question').value=text;
+    statusLabel('');reply(text,true)
+   }catch{if(id===captureId)statusLabel('I couldn’t hear that clearly. Please try again or type your question.')}
    finally{button.disabled=false}
   }
   recorder.start();button.disabled=false;put('mic','Finish')

@@ -9,7 +9,7 @@ ADD --checksum=sha256:30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780
 RUN python -m zipfile -e /tmp/en.zip /app && mv vosk-model-small-en-us-0.15 recognition
 ENV OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
 RUN mkdir /data && chown 10001:10001 /data
-COPY *.py *.html call.js alex.png ./
+COPY *.py *.html call.js avatar.js meeting.js meeting.css alex.png ./
 USER 10001:10001
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 CMD ["python","bot.py"]
